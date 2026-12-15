@@ -78,7 +78,7 @@ public class BaseTest {
             explicitWait = Integer.parseInt(config.getProperty("explicit.wait"));
                 ChromeOptions options = new ChromeOptions();
                 options.addArguments("--no-sandbox");
-                // options.addArguments("--headless"); //!!!should be enabled for Jenkins
+                 options.addArguments("--headless"); //!!!should be enabled for Jenkins
                 options.addArguments("--disable-dev-shm-usage"); //!!!should be enabled for Jenkins
                 options.addArguments("--window-size=1920x1080"); //!!!should be enabled for Jenkins
             if (browser.equalsIgnoreCase("CHROME")) {
