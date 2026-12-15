@@ -44,16 +44,6 @@ public class LoginTest extends BaseTest
 		TestUtil.captureScreenshot(userDir + "/target/"+screenshotName);
 		actPageTitle = driver.getTitle();
 		System.out.println("driver.findElements(loginPage.getErrorMessage())");
-
-
-
-		// {
-		// 	log.info("Login Test is failed with invalid credentials!");
-		// }
-		// else
-		// {
-		// 	log.info("Login Test is passed with valid credentials!");
-		// }
 		Assert.assertEquals(actPageTitle,expPageTitle,"Login Test is not executed successfully!");
 		log.info("In end of the loginTest()");
 	}

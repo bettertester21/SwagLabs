@@ -4,7 +4,7 @@ import java.util.Hashtable;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
+import com.bit.utilities.PropertyUtils;
 import com.bit.base.BaseTest;
 import com.bit.pages.LoginPage;
 // import com.bit.utilities.Constants;
@@ -24,15 +24,16 @@ public class TestConfiguration extends BaseTest {
             String userDir = System.getProperty("user.dir");
 
             log.info("In validate Basic Test Configuration test");
-            // ExcelReader excel = new ExcelReader(Constants.SUITE_XL_PATH);
+//             ExcelReader excel = new ExcelReader(Constants.SUITE_XL_PATH);
             ExcelReader excel = new ExcelReader(userDir + "/src/test/resources/testdata/Testdata.xlsx");
 //            DataUtil.checkExecution(SUITENAME_COL, "LoginTest", data.get("runmode"), excel);
             // DataUtil.checkExecution("LoginTest", "LoginTest", data.get("runmode"), excel);
+            String configPath = userDir + "/src/test/resources/configs/config.properties";
             String url = PropertyUtils.propertyLoader(configPath).getProperty("saucelabs.url");
             driver.get(url);
         log.info("Test application URL is loaded!");
         log.info("Page title is: "+driver.getTitle());
-        log.info("Username: "+username+" and password is: "+password);  //For debugging
+
         String expPageTitle = "Swag Labs",actPageTitle;
             String username = data.get("username");
             String password = data.get("password");

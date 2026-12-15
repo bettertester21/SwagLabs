@@ -1,32 +1,34 @@
 package com.bit.pages;
 
 import com.bit.base.BasePage;
+import com.bit.utilities.SeleniumUtils;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import static com.bit.base.BaseTest.log;
+
 public class LoginPage extends BasePage {
 
+    SeleniumUtils selenium;
     public LoginPage(WebDriver driver) {
         super(driver);
+        this.selenium = new SeleniumUtils(driver);
     }
-    private final WebElement usernameTXT = driver.findElement(By.xpath("//*[@id='user-name']"));
-    private final WebElement passwordTXT = driver.findElement(By.xpath("//*[@id='password']"));
-    private final WebElement loginBTN = driver.findElement(By.xpath("//*[@id='login-button']"));
+
+private final By usernameTXT = By.xpath("//*[@id='user-name']");
+    private final By passwordTXT = By.xpath("//*[@id='password']");
+    private final By loginBTN = By.xpath("//*[@id='login-button']");
+
+
     public void login(String user, String pwd) {
-        System.out.println("In start of Login Page");       //For debugging
-        if (usernameTXT.isDisplayed()) {
-            usernameTXT.clear();
-            usernameTXT.sendKeys(user);
-        }
-        if (passwordTXT.isDisplayed()) {
-            passwordTXT.clear();
-            passwordTXT.sendKeys(pwd);
-        }
-        if (loginBTN.isDisplayed()) {
-            loginBTN.click();
-        }
-        System.out.println("In end of Login Page");       //For debugging
+        log.debug("In start of Login Page");      //For debugging
+          selenium.enterText(usernameTXT, user);
+        selenium.enterText(passwordTXT, pwd);
+        selenium.click(loginBTN);
+        
+        log.debug("In end of Login Page");       //For debugging
     }
 }

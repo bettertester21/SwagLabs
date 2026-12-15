@@ -47,7 +47,20 @@ public class BuyProductTest extends BaseTest {
             String expPageTitle = "Swag Labs", actPageTitle;
             String screenshotName = "Img_" + new SimpleDateFormat("yyyyMMddHHmm'.jpg'").format(new Date());
             driver.get(url);
+            log.info("Test application URL is loaded!");
+        log.info("Page title is: "+driver.getTitle());
+        log.info("Username: "+username+" and password is: "+password);  //For debugging        
+        log.info("Test application URL is loaded!");
+        log.info("Page title is: "+driver.getTitle());
+        log.info("Username: "+username+" and password is: "+password);  //For debugging
+        
             LoginPage loginPage = new LoginPage(driver);
+            try{
+            Thread.sleep(10000);
+        }catch(Exception e)
+        {
+            
+        }
             loginPage.login(username, password);
             TestUtil.captureScreenshot(userDir + "/target/" + screenshotName);
             actPageTitle = driver.getTitle();
@@ -71,13 +84,13 @@ public class BuyProductTest extends BaseTest {
             log.info("In end of the CartPage()");
             log.info("In start of the CheckoutPage()");
             CheckoutPage checkoutPage = new CheckoutPage(driver);
-            wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.id("first-name"))));
+            //wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.id("first-name"))));
             checkoutPage.checkOut(firstName, lastName, postalCode);
             log.info("Complete Checkout");
             log.info("In end of the CheckoutPage()");
             log.info("In start of the ConfirmationPage()");
             ConfirmationPage confirmationPage = new ConfirmationPage(driver);
-            wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.id("finish"))));
+//            wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.id("finish"))));
             confirmationPage.clickOnFinish();
             log.info("Click on Finish");
             log.info("In end of the ConfirmationPage()");
