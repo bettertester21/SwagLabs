@@ -16,7 +16,7 @@
     <log4j.version>2.26.1</log4j.version>
     <apachepoi.version>6.0.0</apachepoi.version>
     <extentreport.version>5.0.9</extentreport.version>
-    <lombock.version>1.18.28</lombock.version>
+    <lombock.version>1.18.38</lombock.version>
     <javamail.version>2.0.1</javamail.version>
     <allure.testng.version>2.27.0</allure.testng.version>
     <aspectj.version>1.9.27</aspectj.version>

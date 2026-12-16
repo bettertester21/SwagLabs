@@ -4,11 +4,9 @@ import com.bit.base.BasePage;
 import com.bit.utilities.SeleniumUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CartPage extends BasePage {
-//    public CartPage(WebDriver driver) {
-//        super(driver);
-//    }
 
     SeleniumUtils selenium;
     public CartPage(WebDriver driver) {
@@ -20,8 +18,7 @@ public class CartPage extends BasePage {
 
     public void clickOnCheckout()
     {
-//        if(driver.findElement(checkout).isDisplayed())
-//        driver.findElement(checkout).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(checkout));
         selenium.click(checkout);
     }
 }

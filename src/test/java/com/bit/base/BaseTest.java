@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.Collections;
 import java.util.Properties;
 //import java.util.logging.Logger;
 
@@ -18,31 +19,25 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
-
 import com.bit.utilities.ExcelReader;
 
 public class BaseTest {
 
     protected String userDir = System.getProperty("user.dir");
-    protected static  WebDriver driver = null;
+    protected static WebDriver driver = null;
     protected static WebDriverWait wait = null;
     public ExcelReader excel = new ExcelReader(userDir + "/src/test/resources/testdata/Testdata.xlsx");
     protected Properties config = new Properties();
     public FileInputStream fis = null;
-    //    protected static Logger log;
-//    public static final Logger log = Logger.getLogger(BaseTest.class.getName());
     public static final Logger log = LogManager.getLogger(BaseTest.class.getName());
-    // protected static String browser, appUrl;
-    // 
-    // public String path = userDir + "/src/test/resources/testdata/Testdata.xlsx";
 
 
     @BeforeSuite
     public void setUp() {
         log.info("In start of the setUp()");
-        String userDir="", browser="", appUrl="", path="";
+        String userDir = "", browser = "", appUrl = "", path = "";
         int implicitWait, explicitWait;
-   
+
         Platform platform = Platform.getCurrent();
         log.info("Current Platform: " + platform);
         log.info("Platform is: " + platform.toString());
@@ -69,55 +64,54 @@ public class BaseTest {
                 log.info(e.getMessage());
             }
 
-
             browser = config.getProperty("browser");
             log.info("Browser: " + browser);
             appUrl = config.getProperty("saucelabs.url");
             log.info("appUrl: " + appUrl);
             implicitWait = Integer.parseInt(config.getProperty("implicit.wait"));
             explicitWait = Integer.parseInt(config.getProperty("explicit.wait"));
-                ChromeOptions options = new ChromeOptions();
-                options.addArguments("--no-sandbox");
-                 options.addArguments("--headless"); //!!!should be enabled for Jenkins
-                options.addArguments("--disable-dev-shm-usage"); //!!!should be enabled for Jenkins
-                options.addArguments("--window-size=1920x1080"); //!!!should be enabled for Jenkins
+            ChromeOptions options = new ChromeOptions();
+            options.addArguments("--no-sandbox");
+//            options.addArguments("--headless"); //!!!should be enabled for Jenkins
+            options.addArguments("--disable-dev-shm-usage"); //!!!should be enabled for Jenkins
+            options.addArguments("--window-size=1920x1080"); //!!!should be enabled for Jenkins
+            options.addArguments("--disable-notifications");
+            //To disable the warnings from Chrome browser during automation test script execution
+            options.setExperimentalOption("excludeSwitches",
+                    Collections.singletonList("enable-automation")); // hide infobar
+            options.addArguments("--log-level=3");
+
             if (browser.equalsIgnoreCase("CHROME")) {
                 switch (platform) {
                     case MAC:
                         log.info("MAC Platform");
-//                        driver = new ChromeDriver();
                         driver = new ChromeDriver(options);
                         break;
                     case WINDOWS:
                         log.info("WINDOWS Platform");
-//                        driver = new ChromeDriver();
                         driver = new ChromeDriver(options);
                         break;
 
                     case LINUX:
                         log.info("LINUX Platform");
-//                        driver = new ChromeDriver();
                         driver = new ChromeDriver(options);
                         break;
+
                     default:
                         log.info("Please select valid browser!\n");
                         driver = new ChromeDriver(options);
                         break;
                 }
 
-
-//                driver = new ChromeDriver(options);
-//                WebDriverManager.chromedriver().setup();
-//                driver = new ChromeDriver();
                 wait = new WebDriverWait(driver, Duration.ofMinutes(explicitWait));
                 log.info("Chrome browser is loaded!");
                 driver.manage().window().maximize();
                 driver.get(appUrl);
+                log.info("Test application URL is loaded!");
+                log.info("Page title is: "+driver.getTitle());
             }
-            
-        }
-        
 
+        }
         log.info("In end of the setUp()");
     }
 

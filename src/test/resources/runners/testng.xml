@@ -7,7 +7,7 @@
 	</listeners>
 	<test name="Login Test" >
 		<classes>
-			<class name="com.bit.testcases.LoginTestOne"/>
+			<class name="com.bit.testcases.LoginTest"/>
 			<class name="com.bit.testcases.BuyProductTest"/>
 		</classes>
 	</test>

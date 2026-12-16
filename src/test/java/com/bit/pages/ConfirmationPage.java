@@ -4,12 +4,9 @@ import com.bit.base.BasePage;
 import com.bit.utilities.SeleniumUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ConfirmationPage extends BasePage {
-
-//    public ConfirmationPage(WebDriver driver) {
-//        super(driver);
-//    }
 
     SeleniumUtils selenium;
     public ConfirmationPage(WebDriver driver) {
@@ -21,9 +18,7 @@ public class ConfirmationPage extends BasePage {
 
     public void clickOnFinish()
     {
-//        if(driver.findElement(finish).isDisplayed())
-//        driver.findElement(finish).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(finish));
         selenium.click(finish);
-
     }
 }

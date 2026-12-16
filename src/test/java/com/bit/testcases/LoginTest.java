@@ -28,22 +28,16 @@ public class LoginTest extends BaseTest
 			throw new SkipException("Skipping the case as the Run mode for data set is NO");
 		}
 		String userDir = System.getProperty("user.dir");
-		String configPath = userDir + "/src/test/resources/configs/config.properties";
-		//String excelPath = userDir + "/src/test/resources/testdata/Testdata.xlsx";
 		String screenshotName = "Img_"+new SimpleDateFormat("yyyyMMddHHmm'.jpg'").format(new Date());
-		String url = PropertyUtils.propertyLoader(configPath).getProperty("saucelabs.url");
 		String username = data.get("username");
 		String password = data.get("password");
-		driver.get(url);
-		log.info("Test application URL is loaded!");
-		log.info("Page title is: "+driver.getTitle());
 		log.info("Username: "+username+" and password is: "+password);  //For debugging
 		String expPageTitle = "Swag Labs",actPageTitle;
 		LoginPage loginPage = new LoginPage(driver);
 		loginPage.login(username,password);
 		TestUtil.captureScreenshot(userDir + "/target/"+screenshotName);
 		actPageTitle = driver.getTitle();
-		System.out.println("driver.findElements(loginPage.getErrorMessage())");
+		log.debug("driver.findElements(loginPage.getErrorMessage())");
 		Assert.assertEquals(actPageTitle,expPageTitle,"Login Test is not executed successfully!");
 		log.info("In end of the loginTest()");
 	}

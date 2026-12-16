@@ -4,12 +4,9 @@ import com.bit.base.BasePage;
 import com.bit.utilities.SeleniumUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CheckoutPage extends BasePage {
-
-//    public CheckoutPage(WebDriver driver) {
-//        super(driver);
-//    }
 
     SeleniumUtils selenium;
     public CheckoutPage(WebDriver driver) {
@@ -25,18 +22,11 @@ public class CheckoutPage extends BasePage {
 
     public void checkOut(String firstName,String lastName,String postalCode)
     {
-//        if(driver.findElement(firstNameTxt).isDisplayed())
-//        driver.findElement(firstNameTxt).sendKeys(firstName);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameTxt));
         selenium.enterText(firstNameTxt,firstName);
-//        if(driver.findElement(lastNameTxt).isDisplayed())
-//        driver.findElement(lastNameTxt).sendKeys(lastName);
+
         selenium.enterText(lastNameTxt,lastName);
-//        if(driver.findElement(postalCodeTxt).isDisplayed())
-//        driver.findElement(postalCodeTxt).sendKeys(postalCode);
         selenium.enterText(postalCodeTxt,postalCode);
-//
-//        if(driver.findElement(continueBtn).isDisplayed())
-//        driver.findElement(continueBtn).click();
         selenium.click(continueBtn);
 
     }
